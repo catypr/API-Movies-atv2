@@ -1,0 +1,110 @@
+.section {
+  padding: 3rem 0;
+  background: var(--color-light-bg);
+  min-height: 70vh;
+}
+
+.sectionTitle {
+  text-align: center;
+  color: var(--color-dark);
+  margin-bottom: 3rem;
+  font-size: 2rem;
+  font-weight: 700;
+  position: relative;
+  text-transform: uppercase;
+}
+
+.sectionTitle::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--color-primary-1);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  align-items: stretch; 
+}
+
+
+.loadingContainer, .errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  color: var(--color-dark);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #e5e7eb;
+  border-left: 5px solid var(--color-primary-2);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1.5rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.errorMessage {
+  color: var(--color-primary-1);
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  background: #fff0f0;
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+  border: 2px solid var(--color-primary-1);
+}
+
+.retryButton {
+  background: var(--color-highlight);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background 0.3s ease;
+  font-weight: 600;
+}
+
+.retryButton:hover {
+  background: var(--color-dark);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 4rem;
+  color: var(--color-dark);
+  font-size: 1.2rem;
+  background: white;
+  border-radius: 15px;
+  margin: 3rem auto;
+  max-width: 500px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eee;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 1.5rem 0;
+  }
+  .sectionTitle {
+    font-size: 1.5rem;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
